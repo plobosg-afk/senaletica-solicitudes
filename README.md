@@ -2,7 +2,7 @@
 
 <!-- PLANTILLA: revise las orientaciones con el docente y los modelos de IA disponibles. Reemplace [Completar] por decisiones comprobadas. Elimine los comentarios de orientación antes de utilizar el archivo como contexto final. No incluya secretos ni datos reales. -->
 
-# [Completar: nombre del prototipo]
+# [senaletica-solicitudes]
 
 ## Propósito y alcance
 <!-- Explique qué necesidad resuelve, usuarios y límites del prototipo. -->
