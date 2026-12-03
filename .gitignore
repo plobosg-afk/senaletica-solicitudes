@@ -1,0 +1,20 @@
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+mcp_config.json
+# Dependencias y artefactos
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.pytest_cache/
+# Datos y archivos locales
+uploads/
+backups/
+*.log
