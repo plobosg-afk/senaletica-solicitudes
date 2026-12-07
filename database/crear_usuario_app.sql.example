@@ -1,0 +1,27 @@
+-- =====================================================================
+-- Usuario MySQL de la aplicación (permisos limitados) - PLANTILLA
+-- Archivo: database/crear_usuario_app.sql.example
+--
+-- NO contiene la clave real. Procedimiento (rol 6, en Ubuntu Server):
+--   1. Copiar este archivo FUERA del repositorio (p. ej. /tmp/crear_usuario.sql).
+--   2. Reemplazar CAMBIAR_ESTA_CLAVE por una clave larga y única.
+--   3. sudo mysql < /tmp/crear_usuario.sql
+--   4. Borrar la copia: shred -u /tmp/crear_usuario.sql
+--   5. Escribir la misma clave solo en backend/.env (DB_PASSWORD).
+--
+-- Permisos: solo SELECT, INSERT y UPDATE sobre la base del proyecto.
+-- Sin DELETE (la API no borra datos), sin DDL y sin acceso a otras bases.
+-- Host 'localhost': solo conexiones desde el propio Ubuntu Server.
+-- =====================================================================
+
+CREATE USER IF NOT EXISTS 'senaletica_app'@'localhost'
+  IDENTIFIED BY 'CAMBIAR_ESTA_CLAVE';
+
+GRANT SELECT, INSERT, UPDATE
+  ON senaletica_solicitudes.*
+  TO 'senaletica_app'@'localhost';
+
+FLUSH PRIVILEGES;
+
+-- Verificación:
+--   SHOW GRANTS FOR 'senaletica_app'@'localhost';
