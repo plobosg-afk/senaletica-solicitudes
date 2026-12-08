@@ -1,25 +1,25 @@
-<!-- Entorno de la evaluación CP-410-0: Ubuntu Server como único servidor; MySQL y FastAPI en Ubuntu, React/Vite en equipos de desarrollo. Redacte cómo reproducir la instalación y ejecución real sin revelar secretos. -->
-
-<!-- PLANTILLA: revise las orientaciones con el docente y los modelos de IA disponibles. Reemplace [Completar] por decisiones comprobadas. Elimine los comentarios de orientación antes de utilizar el archivo como contexto final. No incluya secretos ni datos reales. -->
-
-# [senaletica-solicitudes]
+# Plataforma de Solicitudes para Clientes (`senaletica-solicitudes`)
 
 ## Propósito y alcance
-<!-- Explique qué necesidad resuelve, usuarios y límites del prototipo. -->
-[Completar]
+Prototipo web para que los clientes de una empresa de señalética puedan registrar solicitudes en línea, adjuntar especificaciones técnicas y consultar su estado e historial en tiempo real, permitiendo que los usuarios internos gestionen y actualicen cada requerimiento de forma centralizada.
+
+- **Usuarios:** Clientes externos (creación y seguimiento de solicitudes propias) y usuarios internos (revisión y actualización de estados).
+- **Límites del prototipo:** Entorno de demostración de laboratorio con usuarios, datos y archivos ficticios. No incluye envío de correos reales, pagos en línea, cotizaciones automáticas, integración con ERP ni almacenamiento en la nube.
 
 ## Tecnologías y requisitos
-<!-- Liste stack y versiones verificadas, herramientas y sistema operativo. -->
-[Completar]
+- **Servidor (Back-End y Base de Datos):** Ubuntu Server (VM de laboratorio).
+- **Base de Datos:** MySQL Server (puerto `3306` restringido a `localhost`).
+- **Back-End:** Python 3.11+ con FastAPI y Uvicorn (puerto `8000` en red privada).
+- **Front-End:** Node.js LTS, React + Vite (ejecutado en equipos de desarrollo).
+- **Control de versiones:** Git y GitHub.
 
 ## Estructura del repositorio
-<!-- Árbol de carpetas y función de cada una. -->
-[Completar]
-
-## Instalación y ejecución
-<!-- Separe MySQL, backend y frontend. Indique comandos reales, variables de entorno sin sus valores secretos, creación de datos ficticios y URLs. -->
-[Completar]
-
-## Verificación y documentación
-<!-- Enlace a docs/ y explique cómo reproducir el recorrido funcional. Declare limitaciones. -->
-[Completar]
+```text
+senaletica-solicitudes/
+├── backend/               # API REST en FastAPI, validaciones, autenticación y lógica de negocio
+├── database/              # Scripts SQL reproducibles (esquema, tablas y datos ficticios)
+├── docs/                  # Documentación técnica (requerimientos, diseño, arquitectura, API, operación y pruebas)
+├── frontend/              # Aplicación web SPA desarrollada con React + Vite
+├── AGENTS.md              # Reglas de contexto y convenciones del equipo para agentes IA
+├── README.md              # Guía principal de instalación, ejecución y verificación del proyecto
+└── requerimientos-base.md # Requerimientos iniciales entregados para el Grupo 1
