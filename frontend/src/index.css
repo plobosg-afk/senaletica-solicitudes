@@ -1,0 +1,294 @@
+/* ===== Colores del tema (oscuro + amatista) ===== */
+:root {
+  --fondo: #14111c;
+  --tarjeta: #1d1829;
+  --tarjeta-2: #251f35;
+  --borde: #2f2744;
+  --texto: #ece8f5;
+  --texto-suave: #a79fbd;
+  --amatista: #9966cc;
+  --amatista-claro: #b98ae6;
+  --amatista-oscuro: #7b4fae;
+  --error: #ff7a90;
+  --ok: #6ee7a8;
+
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(153, 102, 204, 0.18), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(153, 102, 204, 0.12), transparent 60%),
+    var(--fondo);
+}
+
+#root {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+/* ===== Tarjeta que envuelve cada pantalla ===== */
+#root > div,
+#root > form {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* El login y los formularios son más angostos */
+#root > form {
+  max-width: 520px;
+  margin: 2rem auto;
+}
+
+/* ===== Títulos y texto ===== */
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--texto), var(--amatista-claro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.15rem;
+  color: var(--amatista-claro);
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+b {
+  color: var(--amatista-claro);
+  font-weight: 600;
+}
+
+/* ===== Enlaces ===== */
+a {
+  color: var(--amatista-claro);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: #d4b3f5;
+  text-decoration: underline;
+}
+
+/* ===== Botones ===== */
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--amatista), var(--amatista-oscuro));
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  box-shadow: 0 4px 14px rgba(153, 102, 204, 0.35);
+  transition: transform 0.1s, box-shadow 0.15s, filter 0.15s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(153, 102, 204, 0.5);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* "Cerrar sesión": botón discreto dentro de un párrafo */
+p button {
+  padding: 0.25rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--amatista-claro);
+  background: transparent;
+  border: 1px solid var(--amatista);
+  box-shadow: none;
+}
+
+p button:hover:not(:disabled) {
+  background: rgba(153, 102, 204, 0.15);
+  box-shadow: none;
+}
+
+/* ===== Formularios ===== */
+form > div {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+form input,
+form select,
+form textarea,
+select {
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta-2);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+}
+
+form textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--amatista);
+  box-shadow: 0 0 0 3px rgba(153, 102, 204, 0.25);
+}
+
+/* Botón de subir archivo */
+input[type='file'] {
+  padding: 0.5rem;
+  color: var(--texto-suave);
+}
+
+input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--amatista-oscuro);
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  margin-right: 0.8rem;
+  cursor: pointer;
+}
+
+input[type='file']::file-selector-button:hover {
+  background: var(--amatista);
+}
+
+/* ===== Tablas ===== */
+table {
+  width: 100%;
+  margin-top: 1.2rem;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  outline: 1px solid var(--borde);
+}
+
+th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amatista-claro);
+  background: var(--tarjeta-2);
+  border: none;
+}
+
+td {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-top: 1px solid var(--borde);
+}
+
+tbody tr {
+  transition: background 0.15s;
+}
+
+tbody tr:hover {
+  background: rgba(153, 102, 204, 0.1);
+}
+
+/* ===== Historial (lista) ===== */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  border-left: 2px solid var(--amatista-oscuro);
+}
+
+li {
+  position: relative;
+  padding: 0.35rem 0;
+}
+
+li::before {
+  content: '';
+  position: absolute;
+  left: -1.55rem;
+  top: 0.9rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amatista);
+  box-shadow: 0 0 0 3px var(--tarjeta);
+}
+
+/* ===== Mensajes ===== */
+p[style*='red'] {
+  color: var(--error) !important;
+  background: rgba(255, 122, 144, 0.1);
+  border: 1px solid rgba(255, 122, 144, 0.35);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+span {
+  color: var(--ok);
+}
+
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+  #root {
+    padding: 1rem 0.75rem;
+  }
+
+  #root > div,
+  #root > form {
+    padding: 1.25rem;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
